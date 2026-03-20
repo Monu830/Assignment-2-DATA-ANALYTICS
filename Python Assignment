@@ -1,0 +1,156 @@
+1️⃣ Difference between Python List and NumPy Array
+🔹 Difference (Memory & Performance)
+Feature	Python List	NumPy Array
+Data Type	Different data types allowed	Same data type (homogeneous)
+Memory Usage	More memory	Less memory (efficient)
+Speed	Slower (loop based)	Faster (vectorized operations)
+Operations	Manual loop required	Direct element-wise operations
+🔹 Why NumPy is Faster?
+
+NumPy uses C language internally and performs vectorized operations, which avoids Python loops.
+
+🔹 Program: Element-wise Multiplication
+import numpy as np
+
+# Python List
+list1 = [1, 2, 3]
+list2 = [4, 5, 6]
+
+result_list = [a*b for a, b in zip(list1, list2)]
+print("List Multiplication:", result_list)
+
+# NumPy Array
+arr1 = np.array([1, 2, 3])
+arr2 = np.array([4, 5, 6])
+
+result_array = arr1 * arr2
+print("Array Multiplication:", result_array)
+
+✅ Output:
+List Multiplication: [4, 10, 18]
+Array Multiplication: [ 4 10 18]
+
+2️⃣ What is Broadcasting in NumPy?
+🔹 Definition:
+
+Broadcasting allows NumPy to perform arithmetic operations on arrays of different shapes.
+
+🔹 Example: 3x3 array + 1D array
+import numpy as np
+
+arr = np.array([[1,2,3],
+                [4,5,6],
+                [7,8,9]])
+
+one_d = np.array([10,20,30])
+
+result = arr + one_d
+print(result)
+
+✅ Output:
+[[11 22 33]
+ [14 25 36]
+ [17 28 39]]
+
+🔹 Internally How It Works?
+
+NumPy stretches the 1D array row-wise.
+
+It does NOT copy data physically.
+
+It virtually expands the smaller array.
+
+3️⃣ Missing Values in Pandas
+🔹 What are Missing Values?
+
+Missing values are empty or unavailable data.
+
+🔹 Representation:
+
+NaN (Not a Number)
+
+None
+
+pd.NA
+
+🔹 Create DataFrame with Missing Values
+import pandas as pd
+import numpy as np
+
+data = {
+    "Name": ["Aman", "Ravi", "Sita", "Neha"],
+    "Marks": [85, np.nan, 90, np.nan]
+}
+
+df = pd.DataFrame(data)
+print(df)
+
+🔹 Detect Missing Values
+print(df.isnull())
+
+🔹 Replace with Column Mean
+mean_value = df["Marks"].mean()
+df["Marks"].fillna(mean_value, inplace=True)
+
+print(df)
+
+🔹 Explanation:
+
+isnull() → missing values detect karta hai
+
+mean() → average nikalta hai
+
+fillna() → missing value replace karta hai
+
+4️⃣ Boolean Indexing in NumPy/Pandas
+🔹 Definition:
+
+Boolean indexing allows filtering data using conditions (True/False).
+
+🔹 Example: Filter DataFrame
+import pandas as pd
+
+data = {
+    "Name": ["Aman", "Ravi", "Sita", "Neha", "Rahul"],
+    "Age": [22, 25, 21, 23, 26],
+    "Marks": [85, 70, 90, 60, 88]
+}
+
+df = pd.DataFrame(data)
+
+filtered = df[(df["Age"] > 22) & (df["Marks"] > 75)]
+
+print(filtered)
+
+🔹 Explanation:
+
+& → AND operator
+
+Both conditions must be True
+
+Internally Pandas creates a boolean mask
+
+5️⃣ Purpose of groupby() in Pandas
+🔹 Definition:
+
+groupby() is used to split data into groups based on categories and apply aggregation functions.
+
+🔹 Example: Average Salary per Department
+import pandas as pd
+
+data = {
+    "Department": ["IT", "HR", "IT", "Finance", "HR"],
+    "Salary": [50000, 40000, 60000, 55000, 45000]
+}
+
+df = pd.DataFrame(data)
+
+avg_salary = df.groupby("Department")["Salary"].mean()
+
+print(avg_salary)
+
+✅ Output:
+Department
+Finance    55000
+HR         42500
+IT         55000
